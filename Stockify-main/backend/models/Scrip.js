@@ -1,92 +1,90 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-const ScripModel = new mongoose.Schema({
+const ScripModel = new mongoose.Schema(
+  {
     scriptName: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
     lastPrice: {
-        type: Number,
+      type: Number,
     },
     percentageChange: {
-        type: Number,
+      type: Number,
     },
     changeInPrice: {
-        type: Number
+      type: Number,
     },
     symbol: {
-        type: String,
+      type: String,
     },
     low: {
-        type: Number,
+      type: Number,
     },
     high: {
-        type: Number,
+      type: Number,
     },
     open: {
-        type: Number,
+      type: Number,
     },
     close: {
-        type: Number,
+      type: Number,
     },
     scriptToken: {
-        type: Number,
-        required: true,
+      type: String, // Change this to String if you use a string token like "reliance_token"
+      required: true,
     },
     exchange: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
     segment: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
     scriptType: {
-        type: String,
-        required: true,
+      type: String,
+      required: true,
     },
     scriptKey: {
-        type: String,
-        required: true,
-        unique: true
+      type: String,
+      required: true,
+      unique: true,
     },
     last_update_price: {
-        type: String,
+      type: Number, // Change to Number if it's a numerical value
     },
     cmd: {
-        type: Object
+      type: Object,
     },
     spread: {
-        type: String
+      type: Number, // Change to Number if it's a numerical value
     },
     ask: {
-        type: String
+      type: Number, // Change to Number if it's a numerical value
     },
     bid: {
-        type: String
+      type: Number, // Change to Number if it's a numerical value
     },
     volume: {
-        type: Number
+      type: Number,
     },
     shortName: {
-        type: String
-    },
-    exchange: {
-        type: String
+      type: String,
     },
     description: {
-        type: String
+      type: String,
     },
     originalName: {
-        type: String
+      type: String,
     },
     tt: {
-        type: String
+      type: String,
     },
-}, {
-    timestamps: true
-});
+  },
+  {
+    timestamps: true,
+  }
+);
 
-
-module.exports = mongoose.model('Scrip', ScripModel);
-
+module.exports = mongoose.model("Scrip", ScripModel);
